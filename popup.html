@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Reminder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">⚡ Iron Reminder</h1>
+      <p class="subtitle">Block distracting sites</p>
+    </header>
+
+    <div class="input-group">
+      <input type="text" id="url-input" placeholder="Enter URL (e.g., youtube.com)" autocomplete="off">
+      <button id="add-btn" class="btn-add">
+        <span class="btn-icon">+</span>
+      </button>
+    </div>
+
+    <div class="list-container">
+      <h2 class="list-title">Blocked Sites</h2>
+      <ul id="url-list" class="url-list"></ul>
+      <p id="empty-state" class="empty-state">No sites blocked yet</p>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-text">Stay focused, stay productive 💪</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

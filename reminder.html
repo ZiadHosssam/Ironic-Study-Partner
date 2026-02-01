@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Reminder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        @keyframes ironPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: 900;
+            animation: ironPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .video-container {
+            position: relative;
+            animation: fadeIn 0.6s ease;
+        }
+
+        video {
+            max-width: 70vw;
+            max-height: 55vh;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .subtitle {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            letter-spacing: 3px;
+            animation: slideUp 0.8s ease 0.3s both;
+        }
+
+        .skip-btn {
+            margin-top: 25px;
+            padding: 14px 40px;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease 0.5s both;
+        }
+
+        .skip-btn.visible {
+            opacity: 1;
+        }
+
+        .skip-btn:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="message">⚡ <strong>IRON REMINDER</strong></div>
+
+    <div class="video-container">
+        <video id="reminder-video" autoplay>
+            <source src="iron.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <p class="subtitle">THIS SITE IS BLOCKED • TAB WILL CLOSE AFTER VIDEO</p>
+
+    <button class="skip-btn" id="skip-btn">CLOSE NOW</button>
+
+    <script src="reminder.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Iron Reminder",
+  "version": "2.0",
+  "description": "Block distracting sites with a focus reminder video, then auto-close the tab.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "iron-reminder@ziad.com",
+      "strict_min_version": "109.0"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "96": "icon96.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "reminder.html",
+        "iron.mp4"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
